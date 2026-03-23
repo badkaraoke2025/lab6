@@ -1,0 +1,70 @@
+<%- include('partials/header') %>
+
+<section class="w50">
+    <form name="myform" method="POST" action="/submit">
+      <label>Name</label>
+      <input id="name" placeholder="First Last" type="text" name="name" value="<%= data.name || '' %>"><br/>
+
+      <label>Email</label>
+      <input id="email" placeholder="email@domain.com" type="email" name="email" value="<%= data.email || '' %>"><br/>
+
+      <label>Phone</label>
+      <input id="phone" placeholder="123-123-1234" type="text" name="phone" value="<%= data.phone || '' %>"><br/>
+
+      <label>Post Code</label>
+      <input id="postcode" placeholder="X9X 9X9" type="text" name="postcode" value="<%= data.postcode || '' %>"><br/>
+
+      <label>Will you have lunch?</label>
+      <input type="radio" value="yes" id="radio1" name="lunch" <%= data.lunch === 'yes' ? 'checked' : '' %>>Yes
+      &nbsp;&nbsp;&nbsp;&nbsp;
+      <input type="radio" value="no" id="radio2" name="lunch" <%= data.lunch === 'no' ? 'checked' : '' %>>No
+      <br/>
+
+      <label>Number of Tickets</label>
+      <select name="tickets" id="tickets">
+          <option value="">----- Select -----</option>
+          <option value="1" <%= data.tickets === '1' ? 'selected' : '' %>>1</option>
+          <option value="2" <%= data.tickets === '2' ? 'selected' : '' %>>2</option>
+          <option value="3" <%= data.tickets === '3' ? 'selected' : '' %>>3</option>
+      </select><br/>
+
+      <label>Which Campus?</label>
+      <select name="campus" id="campus">
+          <option value="">----- Select -----</option>
+          <option value="Doon" <%= data.campus === 'Doon' ? 'selected' : '' %>>Doon</option>
+          <option value="Waterloo" <%= data.campus === 'Waterloo' ? 'selected' : '' %>>Waterloo</option>
+          <option value="Cambridge" <%= data.campus === 'Cambridge' ? 'selected' : '' %>>Cambridge</option>
+      </select>
+
+      <br/><br/>
+
+      <input type="submit" value="Submit">
+      <p id="errors">
+        <% if (errors && errors.length) { %>
+            <% errors.forEach(function(error) { %>
+                <%= error.msg %><br/>
+            <% }) %>
+            -- Please fix the above errors --
+        <% } %>
+      </p>
+    </form>
+</section>
+<section class="w50">
+  <div class="formData">
+    <p id="formResult">
+      <% if (result) { %>
+        Name: <%= result.name %> <br>
+        Email: <%= result.email %> <br>
+        Lunch: <%= result.lunch %><br>
+        Campus: <%= result.campus %><br>
+        Sub Total: $<%= result.subtotal.toFixed(2) %><br>
+        Tax: $<%= result.tax.toFixed(2) %><br>
+        Total: $<%= result.total.toFixed(2) %><br>
+      <% } else { %>
+        This is where the form data will show up.
+      <% } %>
+    </p>
+  </div>
+</section>
+
+<%- include('partials/footer') %>
